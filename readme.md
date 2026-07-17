@@ -8,6 +8,21 @@ Bank XYZ has been observing a lot of customers closing their accounts or switchi
 
 **Definition of churn**: A customer having closed all their active accounts with the bank is said to have churned. Churn can be defined in other ways as well, based on the context of the problem. A customer not transacting for 6 months or 1 year can also be defined as to have churned, based on the business requirements.
 
+## From a Biz team/Product Manager's perspective
+
+1. **Business goal**: Arrest slide in revenues or loss of active bank customers.
+2. **Identify data source**: Transactional systems, event-based logs, Data warehouse (MySQL DBs, Redshift/AWS), Data Lakes, NoSQL DBs.
+3. **Audit for data quality**: De-duplication of events/transactions, Complete or partial absence of data for chunks of time in between, Obscuring PII (personal identifiable information) data.
+4. **Define business and data-related metrics**: Tracking of these metrics over time, probably through some intuitive visualizations.
+   - **Business metrics**: Churn rate (month-on-month, weekly/quarterly), Trend of avg. number of products per customer, %age of dormant customers, Other such descriptive metrics.
+   - **Data-related metrics**: F1-score, Recall, Precision:
+     - $\text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}}$
+     - $\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}$
+     - $\text{F1-score} = \text{Harmonic mean of Recall and Precision}$
+     *(where TP = True Positive, FP = False Positive, and FN = False Negative)*.
+5. **Prediction model output format**: Since this is not going to be an online model, it doesn't require deployment. Instead, periodic (monthly/quarterly) model runs could be made and the list of customers, along with their propensity to churn, shared with the business (Sales/Marketing) or Product team.
+6. **Action to be taken based on model's output/insights**: Based on the output obtained from the Data Science team as above, various business interventions can be made to save the customer from getting churned. Customer-centric bank offers, getting in touch with customers to address grievances, etc. Here, the Data Science team can also help with basic EDA to highlight different customer groups/segments and the appropriate intervention to be applied against them.
+
 ## How to set the target/goal for the metrics?
 
 * **Data science-related metrics**:
